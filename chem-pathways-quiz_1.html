@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reaction Pathways — OCR A Level Chemistry A</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,500&family=Schibsted+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c1311;
+    --bg2:#0f1a17;
+    --panel:#121f1b;
+    --panel-hi:#16271f;
+    --ink:#e9f3ee;
+    --ink-dim:#8aa399;
+    --ink-faint:#5d756c;
+    --line:#1f322b;
+    --line-hi:#2c483d;
+    --lime:#c8ff4d;
+    --lime-deep:#9fd62f;
+    --cyan:#34e0c8;
+    --amber:#ffb454;
+    --red:#ff6b6b;
+    --red-bg:#2a1414;
+    --green:#5fe39a;
+    --green-bg:#0f2419;
+    --shadow:0 18px 50px -18px rgba(0,0,0,.7);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:'Schibsted Grotesk',sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+    line-height:1.45;
+    position:relative;
+    overflow-x:hidden;
+  }
+  /* graph-paper texture */
+  body::before{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background-image:
+      linear-gradient(var(--line) 1px,transparent 1px),
+      linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:34px 34px;
+    -webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 80%);
+    mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 80%);
+    opacity:.5;
+  }
+  body::after{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:radial-gradient(900px 500px at 80% -10%, rgba(52,224,200,.10), transparent 60%),
+               radial-gradient(800px 600px at 10% 110%, rgba(200,255,77,.06), transparent 60%);
+  }
+  .wrap{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:28px 20px 80px}
+
+  /* header */
+  header.top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+  .brand{display:flex;flex-direction:column;gap:2px}
+  .kicker{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--lime-deep)}
+  h1{font-family:'Fraunces',serif;font-weight:900;font-size:clamp(30px,6vw,52px);line-height:.95;letter-spacing:-.02em}
+  h1 .it{font-style:italic;font-weight:500;color:var(--cyan)}
+  .sub{color:var(--ink-dim);font-size:14px;max-width:46ch}
+  .flask{font-size:38px;line-height:1;filter:drop-shadow(0 4px 10px rgba(52,224,200,.4))}
+
+  /* tabs */
+  .tabs{display:flex;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:5px;width:max-content;max-width:100%}
+  .tab{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-dim);background:none;border:none;padding:9px 16px;border-radius:10px;cursor:pointer;transition:.18s;white-space:nowrap}
+  .tab:hover{color:var(--ink)}
+  .tab.active{background:var(--lime);color:#0a1410;font-weight:700}
+
+  .card{background:linear-gradient(180deg,var(--panel) 0%,var(--bg2) 100%);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+  section{margin-top:20px}
+
+  /* setup */
+  .setup{padding:24px}
+  .grp{margin-bottom:22px}
+  .grp:last-child{margin-bottom:0}
+  .label{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:11px;display:flex;align-items:center;gap:8px}
+  .label::before{content:"";width:18px;height:1px;background:var(--line-hi)}
+  .opts{display:flex;gap:10px;flex-wrap:wrap}
+  .opt{flex:1 1 150px;text-align:left;background:var(--panel-hi);border:1px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;transition:.15s;color:var(--ink)}
+  .opt:hover{border-color:var(--line-hi);transform:translateY(-1px)}
+  .opt.sel{border-color:var(--lime);background:rgba(200,255,77,.07);box-shadow:0 0 0 1px var(--lime) inset}
+  .opt .ot{font-weight:700;font-size:15px;display:block}
+  .opt .od{font-size:12.5px;color:var(--ink-dim);margin-top:3px}
+  .opt.sel .od{color:var(--ink)}
+
+  .start{margin-top:8px;width:100%;background:var(--lime);color:#0a1410;border:none;border-radius:14px;padding:17px;font-family:'Schibsted Grotesk';font-weight:700;font-size:16px;letter-spacing:.02em;cursor:pointer;transition:.16s;box-shadow:0 10px 26px -10px rgba(200,255,77,.55)}
+  .start:hover{transform:translateY(-2px);box-shadow:0 16px 34px -10px rgba(200,255,77,.7)}
+  .start:active{transform:translateY(0)}
+
+  /* quiz HUD */
+  .hud{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 22px;border-bottom:1px solid var(--line)}
+  .stat{display:flex;flex-direction:column;line-height:1.1}
+  .stat .v{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:19px}
+  .stat .k{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-faint);margin-top:2px}
+  .stat .v.lime{color:var(--lime)}
+  .stat .v.cyan{color:var(--cyan)}
+  .stat .v.amber{color:var(--amber)}
+  .hud .spacer{flex:1}
+  .ghost{background:none;border:1px solid var(--line-hi);color:var(--ink-dim);border-radius:10px;padding:8px 14px;font-family:'JetBrains Mono';font-size:11px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:.15s}
+  .ghost:hover{color:var(--ink);border-color:var(--ink-dim)}
+
+  .pbar{height:4px;background:var(--line);position:relative;overflow:hidden}
+  .pbar>i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--cyan),var(--lime));transition:width .4s ease;border-radius:0 4px 4px 0}
+
+  /* question */
+  .q{padding:30px 26px 26px}
+  .qtag{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan);margin-bottom:16px;display:flex;gap:10px;align-items:center}
+  .qtag .topicpill{color:var(--ink-faint);border:1px solid var(--line-hi);border-radius:999px;padding:2px 9px;font-size:10px}
+
+  .reaction{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:26px 18px;margin-bottom:24px}
+  .mol{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(19px,3.4vw,27px);text-align:center;color:var(--ink);line-height:1.15}
+  .mol.target{color:#0a1410;background:var(--lime);padding:7px 16px;border-radius:11px;box-shadow:0 8px 20px -8px rgba(200,255,77,.6)}
+  .mol.q-mark{color:var(--amber);background:rgba(255,180,84,.1);border:1px dashed var(--amber);padding:7px 18px;border-radius:11px}
+  .reagent-chip{font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--cyan);background:rgba(52,224,200,.08);border:1px solid rgba(52,224,200,.25);border-radius:10px;padding:9px 14px;text-align:center;line-height:1.3}
+  .reagent-chip.target{color:var(--amber);background:rgba(255,180,84,.1);border-color:var(--amber)}
+  .arrow{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:64px}
+  .arrow .conds{font-family:'JetBrains Mono';font-size:11px;color:var(--ink-dim);text-align:center;line-height:1.25;max-width:140px}
+  .arrow .line{position:relative;width:100%;min-width:50px;height:2px;background:var(--ink-faint)}
+  .arrow .line::after{content:"";position:absolute;right:-1px;top:-4px;border-left:8px solid var(--ink-faint);border-top:5px solid transparent;border-bottom:5px solid transparent}
+  .arrow.qmark .line,.arrow.qmark .line::after{background:var(--amber);border-left-color:var(--amber)}
+  .qprompt{text-align:center;color:var(--ink-dim);font-size:14px;margin:-8px 0 22px}
+  .qprompt b{color:var(--ink);font-weight:700}
+
+  /* answers */
+  .answers{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+  @media(max-width:560px){.answers{grid-template-columns:1fr}.reaction{padding:20px 12px}}
+  .ans{display:flex;align-items:center;gap:13px;text-align:left;background:var(--panel-hi);border:1px solid var(--line);border-radius:13px;padding:14px 15px;cursor:pointer;transition:.13s;color:var(--ink);font-size:15px;min-height:58px}
+  .ans:hover:not(.locked){border-color:var(--line-hi);background:var(--panel)}
+  .ans .num{flex-shrink:0;width:24px;height:24px;border-radius:7px;background:var(--bg);border:1px solid var(--line-hi);display:grid;place-items:center;font-family:'JetBrains Mono';font-size:12px;color:var(--ink-faint);font-weight:700}
+  .ans .txt{flex:1}
+  .ans.mono .txt{font-family:'JetBrains Mono',monospace;font-size:13.5px;line-height:1.35}
+  .ans.serif .txt{font-family:'Fraunces',serif;font-weight:500;font-size:16px}
+  .ans.locked{cursor:default}
+  .ans.correct{border-color:var(--green);background:var(--green-bg)}
+  .ans.correct .num{background:var(--green);color:#06140c;border-color:var(--green)}
+  .ans.wrong{border-color:var(--red);background:var(--red-bg)}
+  .ans.wrong .num{background:var(--red);color:#1a0808;border-color:var(--red)}
+  .ans.dim{opacity:.42}
+
+  .feedback{margin-top:18px;border-radius:14px;padding:16px 18px;display:none;animation:pop .25s ease}
+  .feedback.show{display:block}
+  .feedback.ok{background:var(--green-bg);border:1px solid rgba(95,227,154,.4)}
+  .feedback.no{background:var(--red-bg);border:1px solid rgba(255,107,107,.4)}
+  @keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .fbhead{display:flex;align-items:center;gap:9px;font-weight:700;font-size:15px;margin-bottom:6px}
+  .feedback.ok .fbhead{color:var(--green)}
+  .feedback.no .fbhead{color:var(--red)}
+  .fbbody{font-size:14px;color:var(--ink-dim);line-height:1.5}
+  .fbbody .eq{font-family:'JetBrains Mono',monospace;color:var(--ink);font-size:13px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 11px;margin-top:9px;display:inline-block}
+  .next{margin-top:15px;width:100%;background:var(--cyan);color:#062420;border:none;border-radius:13px;padding:15px;font-family:'Schibsted Grotesk';font-weight:700;font-size:15px;cursor:pointer;transition:.15s}
+  .next:hover{transform:translateY(-1px);filter:brightness(1.06)}
+  .hint{text-align:center;font-size:11px;color:var(--ink-faint);font-family:'JetBrains Mono';margin-top:11px;letter-spacing:.05em}
+
+  /* results */
+  .results{padding:36px 26px;text-align:center}
+  .bigscore{font-family:'Fraunces',serif;font-weight:900;font-size:clamp(48px,12vw,86px);line-height:1;background:linear-gradient(120deg,var(--lime),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .results .msg{font-family:'Fraunces',serif;font-style:italic;font-size:22px;margin:6px 0 4px}
+  .results .det{color:var(--ink-dim);font-size:14px;margin-bottom:24px}
+  .rstats{display:flex;justify-content:center;gap:30px;margin-bottom:28px;flex-wrap:wrap}
+  .rstat .v{font-family:'JetBrains Mono';font-size:26px;font-weight:700}
+  .rstat .k{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint);margin-top:3px}
+  .weak{text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:24px}
+  .weak h4{font-family:'JetBrains Mono';font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--amber);margin-bottom:12px}
+  .weak ul{list-style:none}
+  .weak li{font-size:13.5px;padding:8px 0;border-top:1px solid var(--line);color:var(--ink-dim)}
+  .weak li:first-child{border-top:none}
+  .weak li b{color:var(--ink)}
+  .weak .rg{font-family:'JetBrains Mono';color:var(--cyan);font-size:12.5px}
+  .rbtns{display:flex;gap:11px;flex-wrap:wrap}
+  .rbtns button{flex:1 1 180px}
+
+  /* study */
+  .study{padding:22px 24px}
+  .study .stopic{margin-bottom:26px}
+  .study .stopic h3{font-family:'Fraunces',serif;font-weight:900;font-size:22px;margin-bottom:4px}
+  .study .stopic p{color:var(--ink-dim);font-size:13px;margin-bottom:14px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th{text-align:left;font-family:'JetBrains Mono';font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint);padding:0 10px 9px;font-weight:500}
+  td{padding:11px 10px;border-top:1px solid var(--line);vertical-align:middle}
+  tbody tr:hover{background:var(--panel-hi)}
+  td.r{font-family:'Fraunces',serif;font-weight:600;font-size:15px}
+  td.p{font-family:'Fraunces',serif;font-weight:600;font-size:15px;color:var(--lime-deep)}
+  td.g{font-family:'JetBrains Mono';font-size:12.5px;color:var(--cyan)}
+  td .ar{color:var(--ink-faint);text-align:center}
+  @media(max-width:560px){
+    th:nth-child(3),td:nth-child(3){display:none}
+    .hud{gap:10px}
+  }
+  sub{font-size:.68em} sup{font-size:.68em}
+  .foot{text-align:center;color:var(--ink-faint);font-size:11px;margin-top:26px;font-family:'JetBrains Mono';letter-spacing:.06em}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <span class="kicker">OCR A Level Chemistry A</span>
+      <h1>Reaction<br><span class="it">Pathways</span></h1>
+      <p class="sub">Drill every arrow in the aromatic &amp; aliphatic synthesis maps — reagents, products, and starting materials.</p>
+    </div>
+    <span class="flask">⚗️</span>
+  </header>
+
+  <div class="tabs">
+    <button class="tab active" data-view="setup">Quiz</button>
+    <button class="tab" data-view="study">Study map</button>
+  </div>
+
+  <!-- SETUP -->
+  <section id="setup" class="card setup">
+    <div class="grp">
+      <div class="label">Topic</div>
+      <div class="opts" id="topicOpts">
+        <button class="opt sel" data-topic="both"><span class="ot">Everything</span><span class="od">Both maps mixed together</span></button>
+        <button class="opt" data-topic="aromatic"><span class="ot">Aromatic</span><span class="od">Benzene &amp; derivatives</span></button>
+        <button class="opt" data-topic="aliphatic"><span class="ot">Aliphatic</span><span class="od">Functional group classes</span></button>
+      </div>
+    </div>
+    <div class="grp">
+      <div class="label">Mode</div>
+      <div class="opts" id="modeOpts">
+        <button class="opt sel" data-mode="mixed"><span class="ot">Mixed</span><span class="od">All question types</span></button>
+        <button class="opt" data-mode="reagent"><span class="ot">Find the reagent</span><span class="od">A → B, what conditions?</span></button>
+        <button class="opt" data-mode="product"><span class="ot">Find the product</span><span class="od">A + reagent → ?</span></button>
+        <button class="opt" data-mode="reactant"><span class="ot">Find the start</span><span class="od">? + reagent → B</span></button>
+      </div>
+    </div>
+    <div class="grp">
+      <div class="label">Length</div>
+      <div class="opts" id="lenOpts">
+        <button class="opt" data-len="10"><span class="ot">Quick</span><span class="od">10 questions</span></button>
+        <button class="opt sel" data-len="20"><span class="ot">Standard</span><span class="od">20 questions</span></button>
+        <button class="opt" data-len="0"><span class="ot">Marathon</span><span class="od">Endless · until you quit</span></button>
+      </div>
+    </div>
+    <button class="start" id="startBtn">Start quiz →</button>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="card" style="display:none">
+    <div class="hud">
+      <div class="stat"><span class="v lime" id="hScore">0</span><span class="k">Score</span></div>
+      <div class="stat"><span class="v cyan" id="hStreak">0</span><span class="k">Streak</span></div>
+      <div class="stat"><span class="v amber" id="hAcc">—</span><span class="k">Accuracy</span></div>
+      <div class="stat"><span class="v" id="hCount">1</span><span class="k">Question</span></div>
+      <div class="spacer"></div>
+      <button class="ghost" id="endBtn">Finish</button>
+    </div>
+    <div class="pbar"><i id="pbar" style="width:0%"></i></div>
+    <div class="q">
+      <div class="qtag"><span id="qType">Find the reagent</span><span class="topicpill" id="qTopic">aromatic</span></div>
+      <div class="reaction" id="reaction"></div>
+      <div class="qprompt" id="qprompt"></div>
+      <div class="answers" id="answers"></div>
+      <div class="feedback" id="feedback">
+        <div class="fbhead" id="fbhead"></div>
+        <div class="fbbody" id="fbbody"></div>
+      </div>
+      <button class="next" id="nextBtn" style="display:none">Next question →</button>
+      <div class="hint" id="hint">Tap an answer · or press 1–4</div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="results" class="card results" style="display:none">
+    <div class="bigscore" id="rScore">0%</div>
+    <div class="msg" id="rMsg"></div>
+    <div class="det" id="rDet"></div>
+    <div class="rstats">
+      <div class="rstat"><div class="v" style="color:var(--green)" id="rRight">0</div><div class="k">Correct</div></div>
+      <div class="rstat"><div class="v" style="color:var(--red)" id="rWrong">0</div><div class="k">Missed</div></div>
+      <div class="rstat"><div class="v" style="color:var(--cyan)" id="rBest">0</div><div class="k">Best streak</div></div>
+    </div>
+    <div class="weak" id="weak" style="display:none">
+      <h4>Worth another look</h4>
+      <ul id="weakList"></ul>
+    </div>
+    <div class="rbtns">
+      <button class="start" id="againBtn" style="margin:0">Play again</button>
+      <button class="ghost" id="reviewBtn" style="padding:17px;border-radius:14px;font-size:14px;flex:1 1 180px">Drill the misses</button>
+    </div>
+  </section>
+
+  <!-- STUDY -->
+  <section id="study" class="card study" style="display:none"></section>
+
+  <div class="foot">Built from OCR Chemistry A "Synthetic routes" student activity sheets · v1</div>
+</div>
+
+<script>
+"use strict";
+
+/* ---------- DATA ---------- *
+ * Each reaction: reactant -> (reagent / conditions) -> product
+ * .html fields carry chemical sub/superscript markup (trusted, internal data).
+ */
+const RX = [
+  // ===== AROMATIC (specific molecules) =====
+  {t:"aromatic", r:"Benzene", rh:"Benzene",
+    g:"CH₃Cl / AlCl₃", gh:"CH<sub>3</sub>Cl / AlCl<sub>3</sub>",
+    p:"Methylbenzene", ph:"Methylbenzene"},
+  {t:"aromatic", r:"Benzene", rh:"Benzene",
+    g:"conc. HNO₃ / conc. H₂SO₄", gh:"conc. HNO<sub>3</sub><br>conc. H<sub>2</sub>SO<sub>4</sub>",
+    p:"Nitrobenzene", ph:"Nitrobenzene"},
+  {t:"aromatic", r:"Benzene", rh:"Benzene",
+    g:"Br₂ / AlBr₃ (or Fe / FeBr₃)", gh:"Br<sub>2</sub> / AlBr<sub>3</sub><br>(or Fe / FeBr<sub>3</sub>)",
+    p:"Bromobenzene", ph:"Bromobenzene"},
+  {t:"aromatic", r:"Benzene", rh:"Benzene",
+    g:"Cl₂ / AlCl₃ (or Fe / FeCl₃)", gh:"Cl<sub>2</sub> / AlCl<sub>3</sub><br>(or Fe / FeCl<sub>3</sub>)",
+    p:"Chlorobenzene", ph:"Chlorobenzene"},
+  {t:"aromatic", r:"Benzene", rh:"Benzene",
+    g:"CH₃COCl / AlCl₃", gh:"CH<sub>3</sub>COCl / AlCl<sub>3</sub>",
+    p:"Phenylethanone", ph:"Phenylethanone <span style='color:var(--ink-faint)'>(acetophenone)</span>"},
+  {t:"aromatic", r:"Nitrobenzene", rh:"Nitrobenzene",
+    g:"Sn / conc. HCl", gh:"Sn / conc. HCl",
+    p:"Phenylamine", ph:"Phenylamine"},
+  {t:"aromatic", r:"Phenylamine", rh:"Phenylamine",
+    g:"Br₂", gh:"Br<sub>2</sub>",
+    p:"2,4,6-tribromophenylamine", ph:"2,4,6-tribromophenylamine"},
+  {t:"aromatic", r:"Phenylethanone", rh:"Phenylethanone",
+    g:"NaBH₄", gh:"NaBH<sub>4</sub>",
+    p:"1-phenylethanol", ph:"1-phenylethanol"},
+
+  // ===== ALIPHATIC (functional-group classes) =====
+  {t:"aliphatic", r:"Alkene", rh:"Alkene", g:"H₂ / Ni", gh:"H<sub>2</sub> / Ni", p:"Alkane", ph:"Alkane"},
+  {t:"aliphatic", r:"Alkane", rh:"Alkane", g:"halogen, UV", gh:"halogen, UV", p:"Haloalkane", ph:"Haloalkane"},
+  {t:"aliphatic", r:"Alkene", rh:"Alkene", g:"hydrogen halide", gh:"hydrogen halide", p:"Haloalkane", ph:"Haloalkane"},
+  {t:"aliphatic", r:"Alkene", rh:"Alkene", g:"H₂O (steam) / H₃PO₄", gh:"H<sub>2</sub>O (steam) / H<sub>3</sub>PO<sub>4</sub>", p:"Alcohol", ph:"Alcohol"},
+  {t:"aliphatic", r:"Alcohol", rh:"Alcohol", g:"H₃PO₄ or H₂SO₄, heat", gh:"H<sub>3</sub>PO<sub>4</sub> or H<sub>2</sub>SO<sub>4</sub>, heat", p:"Alkene", ph:"Alkene"},
+  {t:"aliphatic", r:"Haloalkane", rh:"Haloalkane", g:"NaOH(aq)", gh:"NaOH(aq)", p:"Alcohol", ph:"Alcohol"},
+  {t:"aliphatic", r:"Alcohol", rh:"Alcohol", g:"sodium halide / H₂SO₄", gh:"sodium halide / H<sub>2</sub>SO<sub>4</sub>", p:"Haloalkane", ph:"Haloalkane"},
+  {t:"aliphatic", r:"Haloalkane", rh:"Haloalkane", g:"CN⁻ / ethanol", gh:"CN<sup>−</sup> / ethanol", p:"Nitrile", ph:"Nitrile"},
+  {t:"aliphatic", r:"Haloalkane", rh:"Haloalkane", g:"NH₃ / ethanol", gh:"NH<sub>3</sub> / ethanol", p:"Amine", ph:"Amine"},
+  {t:"aliphatic", r:"Nitrile", rh:"Nitrile", g:"H₂ / Ni", gh:"H<sub>2</sub> / Ni", p:"Amine", ph:"Amine"},
+  {t:"aliphatic", r:"Primary alcohol", rh:"Primary (1°) alcohol", g:"K₂Cr₂O₇ / H₂SO₄, distillation", gh:"K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub> / H<sub>2</sub>SO<sub>4</sub><br>distillation", p:"Aldehyde", ph:"Aldehyde"},
+  {t:"aliphatic", r:"Secondary alcohol", rh:"Secondary (2°) alcohol", g:"K₂Cr₂O₇ / H₂SO₄, reflux", gh:"K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub> / H<sub>2</sub>SO<sub>4</sub>, reflux", p:"Ketone", ph:"Ketone"},
+  {t:"aliphatic", r:"Primary alcohol", rh:"Primary (1°) alcohol", g:"K₂Cr₂O₇ / H₂SO₄, reflux", gh:"K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub> / H<sub>2</sub>SO<sub>4</sub>, reflux", p:"Carboxylic acid", ph:"Carboxylic acid"},
+  {t:"aliphatic", r:"Aldehyde", rh:"Aldehyde", g:"NaBH₄", gh:"NaBH<sub>4</sub>", p:"Primary alcohol", ph:"Primary (1°) alcohol"},
+  {t:"aliphatic", r:"Ketone", rh:"Ketone", g:"NaBH₄", gh:"NaBH<sub>4</sub>", p:"Secondary alcohol", ph:"Secondary (2°) alcohol"},
+  {t:"aliphatic", r:"Aldehyde", rh:"Aldehyde", g:"K₂Cr₂O₇ / H₂SO₄, reflux", gh:"K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub> / H<sub>2</sub>SO<sub>4</sub>, reflux", p:"Carboxylic acid", ph:"Carboxylic acid"},
+  {t:"aliphatic", r:"Aldehyde", rh:"Aldehyde", g:"NaCN(aq) / H⁺(aq)", gh:"NaCN(aq) / H<sup>+</sup>(aq)", p:"Hydroxynitrile", ph:"Hydroxynitrile"},
+  {t:"aliphatic", r:"Ketone", rh:"Ketone", g:"NaCN(aq) / H⁺(aq)", gh:"NaCN(aq) / H<sup>+</sup>(aq)", p:"Hydroxynitrile", ph:"Hydroxynitrile"},
+  {t:"aliphatic", r:"Hydroxynitrile", rh:"Hydroxynitrile", g:"H₂O / HCl, heat", gh:"H<sub>2</sub>O / HCl, heat", p:"Carboxylic acid", ph:"Carboxylic acid"},
+  {t:"aliphatic", r:"Carboxylic acid", rh:"Carboxylic acid", g:"alcohol / conc. H₂SO₄", gh:"alcohol / conc. H<sub>2</sub>SO<sub>4</sub>", p:"Ester", ph:"Ester"},
+  {t:"aliphatic", r:"Alcohol", rh:"Alcohol", g:"carboxylic acid / conc. H₂SO₄ (or acid anhydride)", gh:"carboxylic acid / conc. H<sub>2</sub>SO<sub>4</sub><br>(or acid anhydride)", p:"Ester", ph:"Ester"},
+  {t:"aliphatic", r:"Ester", rh:"Ester", g:"dilute acid, heat", gh:"dilute acid, heat", p:"Carboxylic acid", ph:"Carboxylic acid"},
+  {t:"aliphatic", r:"Ester", rh:"Ester", g:"OH⁻, heat", gh:"OH<sup>−</sup>, heat", p:"Carboxylate", ph:"Carboxylate"},
+  {t:"aliphatic", r:"Carboxylic acid", rh:"Carboxylic acid", g:"SOCl₂", gh:"SOCl<sub>2</sub>", p:"Acyl chloride", ph:"Acyl chloride"},
+  {t:"aliphatic", r:"Acyl chloride", rh:"Acyl chloride", g:"H₂O", gh:"H<sub>2</sub>O", p:"Carboxylic acid", ph:"Carboxylic acid"},
+  {t:"aliphatic", r:"Acyl chloride", rh:"Acyl chloride", g:"alcohol", gh:"alcohol", p:"Ester", ph:"Ester"},
+  {t:"aliphatic", r:"Acyl chloride", rh:"Acyl chloride", g:"NH₃", gh:"NH<sub>3</sub>", p:"Primary amide", ph:"Primary (1°) amide"},
+  {t:"aliphatic", r:"Acyl chloride", rh:"Acyl chloride", g:"primary amine", gh:"primary amine", p:"Secondary amide", ph:"Secondary (2°) amide"}
+];
+RX.forEach((x,i)=>x.id=i);
+
+/* ---------- STATE ---------- */
+let cfg={topic:"both",mode:"mixed",len:20};
+let pool=[], weights={}, lastId=-1;
+let q=null; // current question object
+let score=0, asked=0, correct=0, streak=0, best=0, answered=false;
+let misses=[]; // {rx, mode}
+
+const $=id=>document.getElementById(id);
+const rand=a=>a[Math.floor(Math.random()*a.length)];
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+/* ---------- SETUP UI ---------- */
+function wireOpts(containerId,key,cast){
+  $(containerId).querySelectorAll(".opt").forEach(b=>{
+    b.addEventListener("click",()=>{
+      $(containerId).querySelectorAll(".opt").forEach(o=>o.classList.remove("sel"));
+      b.classList.add("sel");
+      cfg[key]=cast?cast(b.dataset[key]):b.dataset[key];
+    });
+  });
+}
+wireOpts("topicOpts","topic");
+wireOpts("modeOpts","mode");
+wireOpts("lenOpts","len",v=>parseInt(v,10));
+
+document.querySelectorAll(".tab").forEach(t=>{
+  t.addEventListener("click",()=>{
+    document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
+    t.classList.add("active");
+    const v=t.dataset.view;
+    if(v==="study"){showOnly("study");buildStudy();}
+    else{showOnly("setup");}
+  });
+});
+
+function showOnly(id){
+  ["setup","quiz","results","study"].forEach(s=>$(s).style.display=(s===id)?"":"none");
+}
+
+/* ---------- QUIZ ENGINE ---------- */
+$("startBtn").addEventListener("click",()=>startQuiz(null));
+$("againBtn").addEventListener("click",()=>{document.querySelector('.tab[data-view="setup"]').click();});
+$("endBtn").addEventListener("click",finish);
+$("reviewBtn").addEventListener("click",()=>{
+  const m=misses.map(x=>x.rx); if(!m.length)return;
+  startQuiz(m);
+});
+
+function startQuiz(reviewSet){
+  pool = reviewSet || RX.filter(x=>cfg.topic==="both"||x.t===cfg.topic);
+  weights={}; pool.forEach(x=>weights[x.id]=1);
+  score=asked=correct=streak=best=0; misses=[]; lastId=-1;
+  document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
+  showOnly("quiz");
+  nextQuestion();
+}
+
+function pickReaction(){
+  let cand=pool;
+  if(pool.length>1) cand=pool.filter(x=>x.id!==lastId);
+  // weighted random
+  const total=cand.reduce((s,x)=>s+weights[x.id],0);
+  let roll=Math.random()*total;
+  for(const x of cand){ roll-=weights[x.id]; if(roll<=0){lastId=x.id;return x;} }
+  lastId=cand[0].id; return cand[0];
+}
+
+function modeFor(){
+  if(cfg.mode!=="mixed") return cfg.mode;
+  return rand(["reagent","product","reactant"]);
+}
+
+function distractors(field,correctVal,topic,n){
+  // unique values of field within topic, excluding the correct one
+  const vals=[...new Set(RX.filter(x=>x.t===topic).map(x=>x[field]))]
+             .filter(v=>v!==correctVal);
+  let picks=shuffle(vals).slice(0,n);
+  if(picks.length<n){ // top up from other topic
+    const extra=[...new Set(RX.map(x=>x[field]))].filter(v=>v!==correctVal&&!picks.includes(v));
+    picks=picks.concat(shuffle(extra).slice(0,n-picks.length));
+  }
+  return picks;
+}
+
+function buildQuestion(){
+  const rx=pickReaction();
+  const mode=modeFor();
+  let answer, optionVals, styleClass;
+  if(mode==="reagent"){
+    answer={key:rx.g, html:rx.gh};
+    optionVals=distractors("g",rx.g,rx.t,3).map(v=>{const m=RX.find(x=>x.g===v);return{key:v,html:m.gh};});
+    styleClass="mono";
+  }else if(mode==="product"){
+    answer={key:rx.p, html:rx.ph};
+    optionVals=distractors("p",rx.p,rx.t,3).map(v=>{const m=RX.find(x=>x.p===v);return{key:v,html:m.ph};});
+    styleClass="serif";
+  }else{ // reactant
+    answer={key:rx.r, html:rx.rh};
+    optionVals=distractors("r",rx.r,rx.t,3).map(v=>{const m=RX.find(x=>x.r===v);return{key:v,html:m.rh};});
+    styleClass="serif";
+  }
+  const options=shuffle([answer,...optionVals]);
+  return {rx,mode,answer,options,styleClass};
+}
+
+function nextQuestion(){
+  q=buildQuestion();
+  answered=false;
+  asked++;
+  // HUD
+  $("hScore").textContent=score;
+  $("hStreak").textContent=streak;
+  $("hAcc").textContent=asked>1?Math.round(correct/(asked-1)*100)+"%":"—";
+  $("hCount").textContent=cfg.len?asked+" / "+cfg.len:asked;
+  $("pbar").style.width=(cfg.len?Math.min(100,(asked-1)/cfg.len*100):Math.min(100,(asked-1)*4))+"%";
+  const typeLabel={reagent:"Find the reagent",product:"Find the product",reactant:"Find the starting material"}[q.mode];
+  $("qType").textContent=typeLabel;
+  $("qTopic").textContent=q.rx.t;
+
+  // reaction display
+  const rxEl=$("reaction");
+  const arrow=(condsHtml,qmark)=>`<div class="arrow${qmark?' qmark':''}">${condsHtml?`<div class="conds">${condsHtml}</div>`:''}<div class="line"></div></div>`;
+  let html="", prompt="";
+  if(q.mode==="reagent"){
+    html=`<div class="mol">${q.rx.rh}</div>${arrow(`<span style="color:var(--amber)">?</span>`,true)}<div class="mol">${q.rx.ph}</div>`;
+    prompt=`What <b>reagent &amp; conditions</b> convert these?`;
+  }else if(q.mode==="product"){
+    html=`<div class="mol">${q.rx.rh}</div><div class="reagent-chip">${q.rx.gh}</div>${arrow("",false)}<div class="mol q-mark">?</div>`;
+    prompt=`What is the <b>product</b>?`;
+  }else{
+    html=`<div class="mol q-mark">?</div><div class="reagent-chip">${q.rx.gh}</div>${arrow("",false)}<div class="mol">${q.rx.ph}</div>`;
+    prompt=`What is the <b>starting material</b>?`;
+  }
+  rxEl.innerHTML=html;
+  $("qprompt").innerHTML=prompt;
+
+  // answers
+  const ansEl=$("answers");
+  ansEl.innerHTML="";
+  q.options.forEach((opt,i)=>{
+    const b=document.createElement("button");
+    b.className="ans "+q.styleClass;
+    b.innerHTML=`<span class="num">${i+1}</span><span class="txt">${opt.html}</span>`;
+    b.dataset.key=opt.key;
+    b.addEventListener("click",()=>choose(b,opt));
+    ansEl.appendChild(b);
+  });
+
+  $("feedback").className="feedback";
+  $("nextBtn").style.display="none";
+  $("hint").style.display="";
+}
+
+function choose(btn,opt){
+  if(answered)return;
+  answered=true;
+  const right=opt.key===q.answer.key;
+  const btns=[...document.querySelectorAll(".ans")];
+  btns.forEach(b=>{
+    b.classList.add("locked");
+    if(b.dataset.key===q.answer.key)b.classList.add("correct");
+    else if(b===btn)b.classList.add("wrong");
+    else b.classList.add("dim");
+  });
+
+  if(right){
+    correct++; streak++; best=Math.max(best,streak);
+    score+=10+Math.min(streak-1,5)*2; // small streak bonus
+    weights[q.rx.id]=Math.max(.25,weights[q.rx.id]*0.5);
+  }else{
+    streak=0;
+    weights[q.rx.id]=Math.min(8,weights[q.rx.id]*2.2);
+    if(!misses.some(m=>m.rx.id===q.rx.id)) misses.push({rx:q.rx,mode:q.mode});
+  }
+
+  // feedback panel
+  const fb=$("feedback"), fh=$("fbhead"), fbody=$("fbbody");
+  fb.className="feedback show "+(right?"ok":"no");
+  fh.innerHTML=right?"✓ Correct":"✕ Not quite";
+  const eq=`<span class="eq">${q.rx.rh} &nbsp;—[ ${q.rx.gh.replace(/<br>/g," ")} ]→&nbsp; ${q.rx.ph}</span>`;
+  fbody.innerHTML=(right?"":`The answer is <b>${q.answer.html}</b>.<br>`)+eq;
+
+  // HUD live update
+  $("hScore").textContent=score;
+  $("hStreak").textContent=streak;
+  $("hAcc").textContent=Math.round(correct/asked*100)+"%";
+
+  $("hint").style.display="none";
+  if(cfg.len && asked>=cfg.len){
+    $("nextBtn").textContent="See results →";
+  }else{
+    $("nextBtn").textContent="Next question →";
+  }
+  $("nextBtn").style.display="";
+  $("nextBtn").focus();
+}
+
+$("nextBtn").addEventListener("click",()=>{
+  if(cfg.len && asked>=cfg.len){finish();}
+  else nextQuestion();
+});
+
+/* keyboard */
+document.addEventListener("keydown",e=>{
+  if($("quiz").style.display==="none")return;
+  if(!answered && ["1","2","3","4"].includes(e.key)){
+    const b=document.querySelectorAll(".ans")[+e.key-1];
+    if(b)b.click();
+  }else if(answered && (e.key==="Enter"||e.key===" ")){
+    e.preventDefault();$("nextBtn").click();
+  }
+});
+
+/* ---------- RESULTS ---------- */
+function finish(){
+  showOnly("results");
+  const pct=asked?Math.round(correct/asked*100):0;
+  $("rScore").textContent=pct+"%";
+  $("rRight").textContent=correct;
+  $("rWrong").textContent=asked-correct;
+  $("rBest").textContent=best;
+  $("rDet").textContent=`${correct} of ${asked} correct · ${score} points`;
+  let msg;
+  if(pct>=95)msg="Flawless. Exam-ready.";
+  else if(pct>=80)msg="Strong — a couple of edges to sharpen.";
+  else if(pct>=60)msg="Getting there. Drill the misses.";
+  else if(pct>=40)msg="Keep going — repetition wins.";
+  else msg="Early days. Try the study map first.";
+  $("rMsg").textContent=msg;
+
+  const weak=$("weak"), list=$("weakList");
+  if(misses.length){
+    weak.style.display="";
+    list.innerHTML="";
+    misses.slice(0,12).forEach(m=>{
+      const li=document.createElement("li");
+      li.innerHTML=`<b>${m.rx.rh}</b> <span class="ar">→</span> <b>${m.rx.ph}</b><br><span class="rg">${m.rx.gh.replace(/<br>/g," ")}</span>`;
+      list.appendChild(li);
+    });
+    $("reviewBtn").style.display="";
+  }else{
+    weak.style.display="none";
+    $("reviewBtn").style.display="none";
+  }
+}
+
+/* ---------- STUDY MAP ---------- */
+function buildStudy(){
+  const el=$("study");
+  const groups=[
+    {key:"aromatic",title:"Aromatic compounds",blurb:"Benzene and its derivatives — electrophilic substitution, reduction & functional group steps."},
+    {key:"aliphatic",title:"Aliphatic compounds",blurb:"The functional-group interconversion web — every class and the reagents that link them."}
+  ];
+  el.innerHTML=groups.map(g=>{
+    const rows=RX.filter(x=>x.t===g.key).map(x=>
+      `<tr><td class="r">${x.rh}</td><td class="ar">→</td><td class="g">${x.gh.replace(/<br>/g,' ')}</td><td class="p">${x.ph}</td></tr>`
+    ).join("");
+    return `<div class="stopic">
+      <h3>${g.title}</h3><p>${g.blurb}</p>
+      <table><thead><tr><th>Starting material</th><th></th><th>Reagents &amp; conditions</th><th>Product</th></tr></thead>
+      <tbody>${rows}</tbody></table>
+    </div>`;
+  }).join("");
+}
+</script>
+</body>
+</html>
